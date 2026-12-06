@@ -19,7 +19,7 @@ export function Menu() {
           {ad}
         </Link>
       ))}
-      <Link href="/uyelik" className="dugme sari kucuk">
+      <Link href="/uyelik" className="dugme kucuk">
         Üye ol
       </Link>
     </nav>

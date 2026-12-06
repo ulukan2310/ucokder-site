@@ -61,7 +61,7 @@ export function TakipFormu() {
         </span>
       </label>
 
-      <button type="submit" className="sari" disabled={bekliyor}>
+      <button type="submit" disabled={bekliyor}>
         {bekliyor ? "Kaydediliyor" : "Takip et"}
       </button>
     </form>

@@ -1,9 +1,8 @@
-import { Archivo } from "next/font/google";
+import { Cabin } from "next/font/google";
 import "./globals.css";
 
-const archivo = Archivo({
+const cabin = Cabin({
   subsets: ["latin", "latin-ext"],
-  axes: ["wdth"],
   display: "swap",
   variable: "--yazi-tipi",
 });
@@ -15,7 +14,7 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="tr" className={archivo.variable}>
+    <html lang="tr" className={cabin.variable}>
       <body>{children}</body>
     </html>
   );

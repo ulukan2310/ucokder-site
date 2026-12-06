@@ -10,7 +10,7 @@ export function Logo({ yazi = true }) {
           strokeWidth="7"
           strokeLinecap="butt"
         />
-        <path d="M30 17 41 6" fill="none" stroke="var(--pist)" strokeWidth="7" strokeLinecap="butt" />
+        <path d="M30 17 41 6" fill="none" stroke="var(--kirmizi)" strokeWidth="7" strokeLinecap="butt" />
       </svg>
       {yazi ? <span className="logo-yazi">UÇOKDER</span> : null}
     </span>
