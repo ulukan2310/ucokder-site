@@ -1,0 +1,161 @@
+:root {
+  --zemin: #f3f6f9;
+  --yazi: #1a2433;
+  --soluk: #5c6b7c;
+  --cizgi: #d5dee8;
+  --ana: #0e4c8a;
+  --ana-koyu: #0b3d6b;
+  --kart: #fff;
+  --hata: #8d1d24;
+  --tamam: #17663a;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--zemin);
+  color: var(--yazi);
+  font: 17px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+a { color: var(--ana); }
+a:hover { text-decoration: none; }
+
+.ust {
+  background: #fff;
+  border-bottom: 3px solid var(--ana);
+}
+
+.ust-ic {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 12px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px 28px;
+  flex-wrap: wrap;
+}
+
+.logo { height: 58px; width: auto; display: block; }
+
+.menu { display: flex; gap: 18px; flex-wrap: wrap; }
+.menu a { color: var(--yazi); text-decoration: none; }
+.menu a.burada { color: var(--ana); font-weight: 650; }
+
+.cerceve { max-width: 720px; margin: 0 auto; padding: 32px 20px 72px; }
+
+h1 { font-size: 1.85rem; line-height: 1.25; font-weight: 650; margin: 0 0 14px; }
+h2 { font-size: 1.15rem; margin: 0 0 8px; }
+
+.giris { font-size: 1.12rem; margin: 0; }
+
+.blok { margin-top: 32px; }
+.blok p, .metin { white-space: pre-wrap; margin: 0; }
+
+.maddeler { margin: 0; padding-left: 1.15rem; }
+.maddeler li + li { margin-top: 6px; }
+
+.liste { list-style: none; margin: 0; padding: 0; }
+.liste li { padding: 14px 0; border-bottom: 1px solid var(--cizgi); }
+.liste a.baslik { color: var(--yazi); font-weight: 650; text-decoration: none; font-size: 1.08rem; }
+.liste a.baslik:hover { color: var(--ana); }
+.tarih, .sehir, .soluk { color: var(--soluk); }
+.tarih { display: block; font-size: 0.92rem; margin-bottom: 2px; }
+.sehir { font-weight: 400; }
+
+.adres { white-space: pre-wrap; font-style: normal; margin: 0 0 12px; }
+.iletisim p { margin: 0 0 8px; }
+
+.alt {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 8px 20px 28px;
+  color: var(--soluk);
+  font-size: 0.92rem;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.alt a { color: var(--soluk); }
+
+.bos { color: var(--soluk); }
+
+.don { display: inline-block; margin-top: 28px; }
+
+.panel-ust {
+  background: var(--ana-koyu);
+  color: #fff;
+}
+.panel-ic {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+.panel-ic strong { padding: 14px 0; }
+.panel-ic nav { display: flex; gap: 4px; flex: 1; flex-wrap: wrap; }
+.panel-ic nav a { color: #fff; text-decoration: none; padding: 14px 10px; opacity: 0.82; }
+.panel-ic nav a.burada, .panel-ic nav a:hover { opacity: 1; }
+.panel-ic form { margin: 0; }
+.panel-ic button.cikis {
+  background: transparent;
+  color: #fff;
+  border: 0;
+  padding: 14px 0;
+  font-weight: 400;
+  text-decoration: underline;
+}
+
+label { display: block; font-weight: 650; font-size: 0.92rem; margin: 16px 0 6px; }
+input[type="text"], input[type="password"], input[type="email"], input[type="file"], textarea {
+  width: 100%;
+  padding: 9px 11px;
+  border: 1px solid #b7c3d1;
+  border-radius: 6px;
+  font: inherit;
+  background: #fff;
+  color: inherit;
+}
+textarea { min-height: 110px; resize: vertical; }
+
+button, .dugme {
+  display: inline-block;
+  margin-top: 16px;
+  padding: 8px 14px;
+  border: 1px solid var(--ana);
+  border-radius: 6px;
+  background: var(--ana);
+  color: #fff;
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+  text-decoration: none;
+}
+button.ikincil { background: #fff; color: var(--ana); }
+button.sil { background: #fff; color: var(--hata); border-color: #e4c4c6; margin-top: 0; font-weight: 600; }
+
+.satir { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-top: 8px; }
+.satir form { margin: 0; }
+.iki { display: grid; grid-template-columns: 1.4fr 0.8fr auto; gap: 10px; align-items: end; }
+.iki button { margin-top: 0; }
+.iki label { margin-top: 0; }
+
+.not { margin: 0 0 16px; padding: 10px 12px; background: #e7f6ee; color: var(--tamam); border-radius: 6px; }
+.not.hata { background: #fdecec; color: var(--hata); }
+
+.kutu { background: var(--kart); border: 1px solid var(--cizgi); border-radius: 8px; padding: 8px 16px 16px; margin-top: 22px; }
+.kutu h2 { margin-top: 14px; }
+
+:focus-visible { outline: 3px solid #7fb2e5; outline-offset: 2px; }
+
+@media (max-width: 700px) {
+  .logo { height: 46px; }
+  h1 { font-size: 1.5rem; }
+  .iki { grid-template-columns: 1fr; }
+}
