@@ -3,8 +3,8 @@ import { satirlar } from "@/lib/yazi";
 
 export const dynamic = "force-dynamic";
 
-export default function AnaSayfa() {
-  const site = ayarlar();
+export default async function AnaSayfa() {
+  const site = await ayarlar();
   const maddeler = satirlar(site.isler);
   return (
     <>

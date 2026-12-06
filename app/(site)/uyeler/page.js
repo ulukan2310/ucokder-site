@@ -2,8 +2,8 @@ import { uyeler } from "@/lib/db";
 
 export const dynamic = "force-dynamic";
 
-export default function Uyeler() {
-  const liste = uyeler();
+export default async function Uyeler() {
+  const liste = await uyeler();
   return (
     <>
       <h1>Üyeler</h1>

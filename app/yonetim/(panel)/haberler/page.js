@@ -7,7 +7,7 @@ import { Sil } from "../../Sil";
 export const dynamic = "force-dynamic";
 
 export default async function HaberYonetim({ searchParams }) {
-  const liste = haberler();
+  const liste = await haberler();
   const sorgu = await searchParams;
   return (
     <>

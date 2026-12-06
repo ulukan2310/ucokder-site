@@ -4,8 +4,8 @@ import { ayarlar } from "@/lib/db";
 
 export const dynamic = "force-dynamic";
 
-export default function SiteLayout({ children }) {
-  const site = ayarlar();
+export default async function SiteLayout({ children }) {
+  const site = await ayarlar();
   return (
     <>
       <header className="ust">

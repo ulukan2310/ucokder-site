@@ -4,7 +4,7 @@ import { iletisimiKaydet } from "../../islemler";
 export const dynamic = "force-dynamic";
 
 export default async function IletisimYonetim({ searchParams }) {
-  const site = ayarlar();
+  const site = await ayarlar();
   const sorgu = await searchParams;
   return (
     <>

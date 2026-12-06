@@ -4,8 +4,8 @@ import { tarihYaz } from "@/lib/yazi";
 
 export const dynamic = "force-dynamic";
 
-export default function Haberler() {
-  const liste = haberler();
+export default async function Haberler() {
+  const liste = await haberler();
   return (
     <>
       <h1>Haberler</h1>

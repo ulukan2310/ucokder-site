@@ -12,7 +12,7 @@ const HATA = {
 };
 
 export default async function EvrakYonetim({ searchParams }) {
-  const liste = evraklar();
+  const liste = await evraklar();
   const sorgu = await searchParams;
   return (
     <>

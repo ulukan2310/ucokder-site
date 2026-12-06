@@ -5,7 +5,7 @@ import { Sil } from "../../Sil";
 export const dynamic = "force-dynamic";
 
 export default async function UyeYonetim({ searchParams }) {
-  const liste = uyeler();
+  const liste = await uyeler();
   const sorgu = await searchParams;
   return (
     <>

@@ -2,14 +2,11 @@
 
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
-import fs from "fs";
 import path from "path";
-import crypto from "crypto";
 import { girisVar } from "@/lib/auth";
 import {
   ayarYaz,
-  evrakEkle,
-  evrakKlasoru,
+  evrakKaydet,
   evrakSil,
   haberEkle,
   haberGuncelle,
@@ -25,7 +22,7 @@ async function kapi() {
 
 export async function yazilariKaydet(form) {
   await kapi();
-  ayarYaz({
+  await ayarYaz({
     ad: alan(form, "ad"),
     kisa: alan(form, "kisa"),
     isler: alan(form, "isler"),
@@ -38,7 +35,7 @@ export async function yazilariKaydet(form) {
 
 export async function iletisimiKaydet(form) {
   await kapi();
-  ayarYaz({
+  await ayarYaz({
     adres: alan(form, "adres"),
     telefon: alan(form, "telefon"),
     eposta: alan(form, "eposta"),
@@ -54,12 +51,12 @@ export async function haberKaydet(form) {
   const id = Number(form.get("id"));
   if (!baslik || !metin) redirect("/yonetim/haberler?hata=bos");
   if (id) {
-    haberGuncelle(id, baslik, metin);
+    await haberGuncelle(id, baslik, metin);
     revalidatePath("/haberler");
     revalidatePath(`/haberler/${id}`);
     redirect("/yonetim/haberler?kaydedildi=1");
   }
-  const yeni = haberEkle(baslik, metin);
+  const yeni = await haberEkle(baslik, metin);
   revalidatePath("/haberler");
   revalidatePath(`/haberler/${yeni}`);
   redirect("/yonetim/haberler?kaydedildi=1");
@@ -68,7 +65,7 @@ export async function haberKaydet(form) {
 export async function haberKaldir(form) {
   await kapi();
   const id = Number(form.get("id"));
-  haberSil(id);
+  await haberSil(id);
   revalidatePath("/haberler");
   redirect("/yonetim/haberler");
 }
@@ -77,14 +74,14 @@ export async function uyeKaydet(form) {
   await kapi();
   const ad = alan(form, "ad");
   if (!ad) redirect("/yonetim/uyeler?hata=bos");
-  uyeEkle(ad, alan(form, "sehir"));
+  await uyeEkle(ad, alan(form, "sehir"));
   revalidatePath("/uyeler");
   redirect("/yonetim/uyeler?kaydedildi=1");
 }
 
 export async function uyeKaldir(form) {
   await kapi();
-  uyeSil(Number(form.get("id")));
+  await uyeSil(Number(form.get("id")));
   revalidatePath("/uyeler");
   redirect("/yonetim/uyeler");
 }
@@ -98,15 +95,12 @@ export async function evrakYukle(form) {
   if (dosya.size > 15 * 1024 * 1024) redirect("/yonetim/evrak?hata=buyuk");
   const uzanti = path.extname(dosya.name).toLowerCase();
   if (!UZANTI.has(uzanti)) redirect("/yonetim/evrak?hata=tur");
-  const kayitAdi = `${crypto.randomBytes(8).toString("hex")}${uzanti}`;
-  const hedef = path.join(evrakKlasoru(), kayitAdi);
-  fs.writeFileSync(hedef, Buffer.from(await dosya.arrayBuffer()));
-  evrakEkle(path.basename(dosya.name), kayitAdi);
+  await evrakKaydet(path.basename(dosya.name), uzanti, Buffer.from(await dosya.arrayBuffer()));
   redirect("/yonetim/evrak?kaydedildi=1");
 }
 
 export async function evrakKaldir(form) {
   await kapi();
-  evrakSil(Number(form.get("id")));
+  await evrakSil(Number(form.get("id")));
   redirect("/yonetim/evrak");
 }

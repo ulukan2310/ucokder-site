@@ -2,8 +2,8 @@ import { ayarlar } from "@/lib/db";
 
 export const dynamic = "force-dynamic";
 
-export default function Iletisim() {
-  const site = ayarlar();
+export default async function Iletisim() {
+  const site = await ayarlar();
   return (
     <>
       <h1>İletişim</h1>

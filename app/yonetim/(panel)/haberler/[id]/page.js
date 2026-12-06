@@ -6,7 +6,7 @@ export const dynamic = "force-dynamic";
 
 export default async function HaberDuzelt({ params }) {
   const { id } = await params;
-  const haber = haberBul(Number(id));
+  const haber = await haberBul(Number(id));
   if (!haber) notFound();
   return (
     <>
