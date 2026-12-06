@@ -7,6 +7,9 @@ import { cikisYap } from "./giris/actions";
 const LINKS = [
   ["/yonetim", "Yazılar"],
   ["/yonetim/haberler", "Haberler"],
+  ["/yonetim/ilanlar", "Pilot alımları"],
+  ["/yonetim/takipciler", "Takipçiler"],
+  ["/yonetim/basvurular", "Başvurular"],
   ["/yonetim/uyeler", "Üyeler"],
   ["/yonetim/evrak", "Evrak"],
   ["/yonetim/iletisim", "İletişim"],
@@ -28,6 +31,9 @@ export function PanelMenu() {
             );
           })}
         </nav>
+        <Link href="/" className="siteye">
+          Siteyi gör
+        </Link>
         <form action={cikisYap}>
           <button className="cikis" type="submit">
             Çıkış

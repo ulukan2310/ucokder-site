@@ -1,25 +1,38 @@
 import { ayarlar } from "@/lib/db";
+import { Sayfa } from "../Sayfa";
 
 export const dynamic = "force-dynamic";
+
+export const metadata = { title: "İletişim" };
 
 export default async function Iletisim() {
   const site = await ayarlar();
   return (
-    <>
-      <h1>İletişim</h1>
-      <div className="iletisim">
-        {site.adres ? <address className="adres">{site.adres}</address> : null}
+    <Sayfa baslik="İletişim">
+      <dl className="iletisim">
+        {site.adres ? (
+          <div>
+            <dt>Adres</dt>
+            <dd className="adres">{site.adres}</dd>
+          </div>
+        ) : null}
         {site.telefon ? (
-          <p>
-            Telefon: <a href={`tel:${site.telefon.replace(/\s/g, "")}`}>{site.telefon}</a>
-          </p>
+          <div>
+            <dt>Telefon</dt>
+            <dd>
+              <a href={`tel:${site.telefon.replace(/\s/g, "")}`}>{site.telefon}</a>
+            </dd>
+          </div>
         ) : null}
         {site.eposta ? (
-          <p>
-            E-posta: <a href={`mailto:${site.eposta}`}>{site.eposta}</a>
-          </p>
+          <div>
+            <dt>E-posta</dt>
+            <dd>
+              <a href={`mailto:${site.eposta}`}>{site.eposta}</a>
+            </dd>
+          </div>
         ) : null}
-      </div>
-    </>
+      </dl>
+    </Sayfa>
   );
 }

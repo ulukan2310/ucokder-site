@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 const LINKS = [
-  ["/", "Ana sayfa"],
+  ["/pilot-alimlari", "Pilot alımları"],
   ["/haberler", "Haberler"],
   ["/uyeler", "Üyeler"],
   ["/iletisim", "İletişim"],
@@ -13,15 +13,15 @@ const LINKS = [
 export function Menu() {
   const yol = usePathname();
   return (
-    <nav className="menu">
-      {LINKS.map(([href, ad]) => {
-        const burada = href === "/" ? yol === "/" : yol.startsWith(href);
-        return (
-          <Link key={href} href={href} className={burada ? "burada" : ""}>
-            {ad}
-          </Link>
-        );
-      })}
+    <nav className="menu" aria-label="Ana menü">
+      {LINKS.map(([href, ad]) => (
+        <Link key={href} href={href} aria-current={yol.startsWith(href) ? "page" : undefined}>
+          {ad}
+        </Link>
+      ))}
+      <Link href="/uyelik" className="dugme sari kucuk">
+        Üye ol
+      </Link>
     </nav>
   );
 }

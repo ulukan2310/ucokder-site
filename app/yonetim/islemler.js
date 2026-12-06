@@ -6,15 +6,20 @@ import path from "path";
 import { girisVar } from "@/lib/auth";
 import {
   ayarYaz,
+  basvuruSil,
   evrakKaydet,
   evrakSil,
   haberEkle,
   haberGuncelle,
   haberSil,
+  ilanEkle,
+  ilanGuncelle,
+  ilanSil,
+  takipciSil,
   uyeEkle,
   uyeSil,
 } from "@/lib/db";
-import { alan } from "@/lib/yazi";
+import { alan, baglantiDuzelt } from "@/lib/yazi";
 
 async function kapi() {
   if (!(await girisVar())) redirect("/yonetim/giris");
@@ -103,4 +108,43 @@ export async function evrakKaldir(form) {
   await kapi();
   await evrakSil(Number(form.get("id")));
   redirect("/yonetim/evrak");
+}
+
+export async function ilanKaydet(form) {
+  await kapi();
+  const id = Number(form.get("id"));
+  const geri = id ? `/yonetim/ilanlar/${id}` : "/yonetim/ilanlar";
+  const kurum = alan(form, "kurum");
+  const pozisyon = alan(form, "pozisyon");
+  if (!kurum || !pozisyon) redirect(`${geri}?hata=bos`);
+  const son = alan(form, "son");
+  if (son && !/^\d{4}-\d{2}-\d{2}$/.test(son)) redirect(`${geri}?hata=tarih`);
+  const baglanti = baglantiDuzelt(alan(form, "baglanti"));
+  if (baglanti === null) redirect(`${geri}?hata=baglanti`);
+  const ilan = { kurum, pozisyon, ayrinti: alan(form, "ayrinti"), son, baglanti };
+  if (id) await ilanGuncelle(id, ilan);
+  else await ilanEkle(ilan);
+  revalidatePath("/");
+  revalidatePath("/pilot-alimlari");
+  redirect("/yonetim/ilanlar?kaydedildi=1");
+}
+
+export async function ilanKaldir(form) {
+  await kapi();
+  await ilanSil(Number(form.get("id")));
+  revalidatePath("/");
+  revalidatePath("/pilot-alimlari");
+  redirect("/yonetim/ilanlar");
+}
+
+export async function basvuruKaldir(form) {
+  await kapi();
+  await basvuruSil(alan(form, "id"));
+  redirect("/yonetim/basvurular");
+}
+
+export async function takipciKaldir(form) {
+  await kapi();
+  await takipciSil(alan(form, "id"));
+  redirect("/yonetim/takipciler");
 }
